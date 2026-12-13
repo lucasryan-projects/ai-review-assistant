@@ -40,3 +40,4 @@ Thumbs.db
 /dev/
 /backend/.insights/
 /backend/app/ai/eval/runs/
+AGENTS.md
