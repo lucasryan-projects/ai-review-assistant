@@ -1,0 +1,28 @@
+{
+  "version": "current-contract.v1",
+  "corpus": "historical-v1",
+  "scoring": "appendix-mixed-rule.v1",
+  "q12_context": {
+    "historical": null,
+    "provenance": "The handoff runner omitted q12_context and its checkout is unknown. The historical effective setting cannot be confirmed.",
+    "offline_default": false,
+    "live": "Explicit on or off is required."
+  },
+  "scope": {
+    "Q46": [404, "employee_unavailable"],
+    "Q47": [404, "employee_unavailable"],
+    "Q48": [404, "employee_unavailable"]
+  },
+  "route_notes": {
+    "Q02": "Compare the latest official overall rating and its source. Review evidence is an acceptable route. Text-to-SQL is restricted to task records.",
+    "Q11": "Review evidence and narrative search are acceptable if they support the requested facts.",
+    "Q17": "Review evidence and narrative search are acceptable if they support the requested facts.",
+    "Q33": "The historical TASK-110 limitation predates all-time goal-status analytics. The requested last review window still has no matching operation. An all-time metric must be labeled separately and cannot answer the review-window question.",
+    "Q26": "Individual responses are excluded. Citations are inapplicable to a refusal."
+  },
+  "unresolved": {
+    "Q07": "The owner must define which task statuses count as open and confirm date and coverage expectations.",
+    "Q02": "The expected latest rating belongs to the historical handoff and requires current reference verification.",
+    "Q33": "The historical row has no expected tool, and its TASK-110 rationale is stale. Confirm the review window and acceptable fallback before adjudicating a changed expectation."
+  }
+}

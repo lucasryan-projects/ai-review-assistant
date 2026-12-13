@@ -1,0 +1,23 @@
+.presentation-card {
+  width: min(100%, 660px);
+  padding: 34px;
+  box-shadow: var(--shadow-popover);
+}
+
+.presentation-card h1 { margin: 26px 0 20px; }
+.presentation-progress { display: grid; grid-template-columns: 1fr auto; gap: 8px; font-weight: 600; }
+.presentation-progress progress { grid-column: 1 / -1; width: 100%; accent-color: var(--color-primary); }
+.presentation-steps { list-style: none; padding: 0; margin: 18px 0; }
+.presentation-steps li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.presentation-steps li span:last-child { text-align: right; }
+.presentation-diagnostics { color: var(--color-text-muted); font-size: .875rem; }
+.presentation-warning, .presentation-issues { color: var(--color-text); font-weight: 600; }
+.presentation-issues ul { max-height: 160px; overflow: auto; overflow-wrap: anywhere; font-weight: 400; }
+.presentation-issues summary { cursor: pointer; }
+.presentation-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 10px; margin-top: 24px; }

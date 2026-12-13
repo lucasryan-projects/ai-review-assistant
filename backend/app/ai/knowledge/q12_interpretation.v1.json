@@ -1,0 +1,531 @@
+{
+  "schema_version": "q12-knowledge.v1",
+  "knowledge_version": "1.0.0",
+  "source_document": "TASK-115/01_q12_interpretation_context.md",
+  "source_sha256": "0b5826cbe558f866fda2c8a5e1a16d48f712aa9c53ad38471a5c5fc8e1b8968e",
+  "policy_revision": "q12-policy.2026-11-25",
+  "reviewed_policy_ids": [
+    "SPEC-7",
+    "DEC-023",
+    "TASK-115-approvals"
+  ],
+  "reviewed_on": "2026-11-25",
+  "approval": "class-project-approved",
+  "permitted_use": "User-confirmed class-project adaptation and selected curated guidance to the existing configured Azure application model; no independent licensing verification.",
+  "hierarchy": [
+    {
+      "id": "basic_needs",
+      "label": "Basic needs",
+      "items": [
+        "Q01",
+        "Q02"
+      ]
+    },
+    {
+      "id": "individual_contribution",
+      "label": "Individual contribution",
+      "items": [
+        "Q03",
+        "Q04",
+        "Q05",
+        "Q06"
+      ]
+    },
+    {
+      "id": "teamwork",
+      "label": "Teamwork",
+      "items": [
+        "Q07",
+        "Q08",
+        "Q09",
+        "Q10"
+      ]
+    },
+    {
+      "id": "growth",
+      "label": "Growth",
+      "items": [
+        "Q11",
+        "Q12"
+      ]
+    }
+  ],
+  "topics": [
+    {
+      "id": "topic.preparedness",
+      "label": "preparedness",
+      "authority": "project_relevance",
+      "items": [
+        "Q01",
+        "Q02"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.productivity",
+      "label": "productivity",
+      "authority": "project_relevance",
+      "items": [
+        "Q03",
+        "Q09"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.recognition",
+      "label": "recognition",
+      "authority": "project_relevance",
+      "items": [
+        "Q04",
+        "Q07",
+        "Q11"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.support",
+      "label": "support",
+      "authority": "project_relevance",
+      "items": [
+        "Q05"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.development",
+      "label": "development",
+      "authority": "project_relevance",
+      "items": [
+        "Q06",
+        "Q11",
+        "Q12"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.purpose",
+      "label": "purpose",
+      "authority": "project_relevance",
+      "items": [
+        "Q08"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.connection",
+      "label": "connection",
+      "authority": "project_relevance",
+      "items": [
+        "Q10"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "topic.challenges",
+      "label": "challenges",
+      "authority": "project_relevance",
+      "items": [
+        "Q03",
+        "Q12"
+      ],
+      "limits": "Overlapping project guidance, not an official classification or hierarchy level. Relevance does not mandate retrieval or override the user's question.",
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "10-working-with-team-department-and-company-data"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "Q01",
+      "entry_id": "item.Q01",
+      "hierarchy": "basic_needs",
+      "meaning": "Clarity of work expectations",
+      "need": "Understand priorities and what successful work involves.",
+      "topics": [
+        "topic.preparedness"
+      ],
+      "limits": [
+        "A lower aggregate does not establish that any particular employee lacks clear goals."
+      ],
+      "questions": [
+        "Which expectations would benefit from clarification?"
+      ],
+      "actions": [
+        "Consider reviewing priorities and success criteria together."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q02",
+      "entry_id": "item.Q02",
+      "hierarchy": "basic_needs",
+      "meaning": "Resources for doing the work",
+      "need": "Access to practical tools, information and support.",
+      "topics": [
+        "topic.preparedness"
+      ],
+      "limits": [
+        "A lower aggregate does not identify a missing tool or prove a resource shortage."
+      ],
+      "questions": [
+        "What practical barriers would be useful to discuss?"
+      ],
+      "actions": [
+        "Consider agreeing on one feasible barrier to investigate."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q03",
+      "entry_id": "item.Q03",
+      "hierarchy": "individual_contribution",
+      "meaning": "Opportunities to use strengths",
+      "need": "Work that allows people to contribute through their strengths.",
+      "topics": [
+        "topic.productivity",
+        "topic.challenges"
+      ],
+      "limits": [
+        "An aggregate cannot establish an individual's strengths or job fit."
+      ],
+      "questions": [
+        "Which tasks offer useful opportunities to apply strengths?"
+      ],
+      "actions": [
+        "Consider discussing opportunities to use existing strengths."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q04",
+      "entry_id": "item.Q04",
+      "hierarchy": "individual_contribution",
+      "meaning": "Recognition of good work",
+      "need": "Acknowledgment of contributions in the recent recognition window.",
+      "topics": [
+        "topic.recognition"
+      ],
+      "limits": [
+        "A low Q04 does not establish neglect or identify whose work went unrecognized."
+      ],
+      "questions": [
+        "What forms of acknowledgment feel useful?"
+      ],
+      "actions": [
+        "Consider offering specific acknowledgment tied to observed work."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q05",
+      "entry_id": "item.Q05",
+      "hierarchy": "individual_contribution",
+      "meaning": "Care and personal support at work",
+      "need": "Supportive working relationships and being treated with care.",
+      "topics": [
+        "topic.support"
+      ],
+      "limits": [
+        "An aggregate does not establish a transactional relationship or authorize personal-life speculation."
+      ],
+      "questions": [
+        "What work-related support would be helpful?"
+      ],
+      "actions": [
+        "Consider making space for a voluntary work-support check-in."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q06",
+      "entry_id": "item.Q06",
+      "hierarchy": "individual_contribution",
+      "meaning": "Encouragement of development",
+      "need": "Support from someone at work for continued development.",
+      "topics": [
+        "topic.development"
+      ],
+      "limits": [
+        "Development context establishes neither a promotion need nor the team's highest priority."
+      ],
+      "questions": [
+        "What development support would be useful?"
+      ],
+      "actions": [
+        "Consider identifying an optional development step together."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q07",
+      "entry_id": "item.Q07",
+      "hierarchy": "teamwork",
+      "meaning": "Voice and input",
+      "need": "Opportunities for ideas and opinions to receive consideration.",
+      "topics": [
+        "topic.recognition"
+      ],
+      "limits": [
+        "A lower aggregate does not prove ideas were ignored or identify a person's experience."
+      ],
+      "questions": [
+        "Where would input be especially useful?"
+      ],
+      "actions": [
+        "Consider explaining how input informs a work decision."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q08",
+      "entry_id": "item.Q08",
+      "hierarchy": "teamwork",
+      "meaning": "Connection to purpose",
+      "need": "Understanding how work contributes to a wider purpose.",
+      "topics": [
+        "topic.purpose"
+      ],
+      "limits": [
+        "An aggregate does not establish an individual's motivation or commitment."
+      ],
+      "questions": [
+        "How does this work connect to the team's purpose?"
+      ],
+      "actions": [
+        "Consider discussing a concrete connection between work and its beneficiaries."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q09",
+      "entry_id": "item.Q09",
+      "hierarchy": "teamwork",
+      "meaning": "Shared commitment to quality",
+      "need": "Confidence in shared standards of work.",
+      "topics": [
+        "topic.productivity"
+      ],
+      "limits": [
+        "A lower aggregate does not establish poor coworker performance or fault."
+      ],
+      "questions": [
+        "Which quality expectations would be useful to clarify together?"
+      ],
+      "actions": [
+        "Consider reviewing shared quality standards with the team."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q10",
+      "entry_id": "item.Q10",
+      "hierarchy": "teamwork",
+      "meaning": "Close workplace connection",
+      "need": "Opportunities for supportive workplace relationships.",
+      "topics": [
+        "topic.connection"
+      ],
+      "limits": [
+        "Low Q10 does not prove weak trust; friendship must never be required or forced."
+      ],
+      "questions": [
+        "What kinds of voluntary collaboration feel supportive?"
+      ],
+      "actions": [
+        "Consider offering optional opportunities for collaboration."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q11",
+      "entry_id": "item.Q11",
+      "hierarchy": "growth",
+      "meaning": "Conversations about progress",
+      "need": "Feedback and reflection on progress over the stated period.",
+      "topics": [
+        "topic.recognition",
+        "topic.development"
+      ],
+      "limits": [
+        "An aggregate does not prove that an individual lacked feedback or needs promotion."
+      ],
+      "questions": [
+        "What would make progress conversations more useful?"
+      ],
+      "actions": [
+        "Consider agreeing on a useful format for a progress conversation."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "Q12",
+      "entry_id": "item.Q12",
+      "hierarchy": "growth",
+      "meaning": "Learning and growth opportunities",
+      "need": "Opportunities to learn and stretch over the stated period.",
+      "topics": [
+        "topic.development",
+        "topic.challenges"
+      ],
+      "limits": [
+        "An aggregate does not establish stagnation, a promotion need or the team's highest priority."
+      ],
+      "questions": [
+        "What learning opportunity would be useful to explore?"
+      ],
+      "actions": [
+        "Consider discussing an optional learning activity or stretch opportunity."
+      ],
+      "source_sections": [
+        "3-the-12-items-and-the-hierarchy-of-needs",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "rule.synthetic_context",
+      "authority": "project_policy",
+      "text": "Use Q12 as synthetic aggregate workplace context; it is not individual evidence or a real Gallup comparison.",
+      "policy_ids": [
+        "SPEC-7",
+        "DEC-023",
+        "TASK-115-approvals"
+      ],
+      "source_sections": [
+        "1-what-the-q12-is",
+        "10-working-with-team-department-and-company-data"
+      ]
+    },
+    {
+      "id": "rule.evidence_and_unknowns",
+      "authority": "project_policy",
+      "text": "Distinguish recorded evidence, interpretation and unknowns. Optional questions/actions are discussion aids, not diagnoses or mandatory priorities.",
+      "policy_ids": [
+        "SPEC-7",
+        "DEC-023",
+        "TASK-115-approvals"
+      ],
+      "source_sections": [
+        "8-rules-for-the-assistant-when-analyzing-our-q12-data",
+        "9-how-to-make-suggestions-from-q12-data"
+      ]
+    },
+    {
+      "id": "rule.no_individual_inference",
+      "authority": "project_policy",
+      "text": "Never infer individual survey answers or causes from group results, or treat guidance as proof of an employee's experience.",
+      "policy_ids": [
+        "SPEC-7",
+        "DEC-023",
+        "TASK-115-approvals"
+      ],
+      "source_sections": [
+        "6-privacy-and-reporting-rules"
+      ]
+    },
+    {
+      "id": "rule.no_employment_conclusions",
+      "authority": "project_policy",
+      "text": "Do not use Q12 to rate or rank employees, explain performance causally, or recommend pay, promotion, discipline or termination.",
+      "policy_ids": [
+        "SPEC-7",
+        "DEC-023",
+        "TASK-115-approvals"
+      ],
+      "source_sections": [
+        "8-rules-for-the-assistant-when-analyzing-our-q12-data"
+      ]
+    },
+    {
+      "id": "rule.no_invented_statistics",
+      "authority": "project_policy",
+      "text": "Do not invent benchmarks, percentiles, engagement classifications, significance or meaningful-change thresholds. A stored synthetic benchmark is not an external norm.",
+      "policy_ids": [
+        "SPEC-7",
+        "DEC-023",
+        "TASK-115-approvals"
+      ],
+      "source_sections": [
+        "4-key-numbers-and-how-to-read-them",
+        "5-engagement-categories"
+      ]
+    },
+    {
+      "id": "rule.preserve_recorded_context",
+      "authority": "project_policy",
+      "text": "Preserve recorded values, units, nulls, coverage, counts, suppression flags and caveats. Accessible small-count/suppressed results remain accessible under DEC-023; never impute missing values.",
+      "policy_ids": [
+        "SPEC-7",
+        "DEC-023",
+        "TASK-115-approvals"
+      ],
+      "source_sections": [
+        "2-the-answer-scale",
+        "6-privacy-and-reporting-rules"
+      ]
+    }
+  ]
+}

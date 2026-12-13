@@ -1,0 +1,329 @@
+// Derived from DATAGEN.md. No source columns have been removed.
+// CHECK expressions are preserved in notes; DBML does not enforce them as SQL CHECK constraints.
+// Inferred key types for untyped supporting tables are reviewed in schema_audit.md.
+
+Table departments {
+  department_id int [note: 'Untyped supporting table; type inferred for visualization']
+  department_name varchar [note: 'Untyped supporting table; type inferred for visualization']
+  department_head int [note: 'Untyped supporting table; type inferred for visualization']
+}
+
+Table teams {
+  team_id int [note: 'Untyped supporting table; type inferred for visualization']
+  team_name varchar [note: 'Untyped supporting table; type inferred for visualization']
+  department_id int [note: 'Untyped supporting table; type inferred for visualization']
+  team_lead int [note: 'Untyped supporting table; type inferred for visualization']
+}
+
+Table locations {
+  location_id int [pk, not null]
+  location_name varchar [not null]
+  address varchar
+  city varchar
+  state varchar
+  postal_code varchar
+  location_type varchar [not null, note: 'CHECK (location_type IN (\'HQ\', \'Regional Office\', \'Retail Banking\'))`']
+}
+
+Table positions {
+  position_id int [pk, not null]
+  position_title varchar [not null]
+  department_id varchar [not null]
+  department_name varchar [not null]
+  seniority_level varchar [note: 'CHECK (seniority_level IN (\'...\'))`']
+  description varchar
+}
+
+Table employees {
+  employee_id int [pk, not null]
+  employee_fname varchar [not null]
+  employee_lname varchar [not null]
+  location_id varchar [not null]
+  department_id varchar
+  team_id varchar
+  supervisor_id int [not null]
+  position_id int [not null]
+  seniority_level varchar [note: 'CHECK (seniority IN (...))`']
+  hire_date timestamp [not null]
+  role_start_date timestamp [not null]
+  employment_status varchar [not null, note: 'CHECK (employment_status IN (\'Active\', \'Leave\', \'Terminated\'))`']
+  work_arrangement varchar [note: 'CHECK (work_arrangement IN (\'Remote\', \'Hybrid\', \'On-site\'))`']
+}
+
+Table employee_history {
+  entry_id int [pk, not null]
+  employee_id int [not null]
+  position_id int [not null]
+  department_id int [not null]
+  location_id varchar [not null]
+  start_date timestamp [not null]
+  end_date timestamp
+  is_current boolean [not null, default: false]
+  change_reason varchar
+}
+
+Table employee_training {
+  training_id int [pk, not null]
+  employee_id int [not null]
+  program_name varchar [not null]
+  program_category varchar [not null]
+  training_type varchar [not null]
+  provider varchar
+  is_mandatory boolean [not null]
+  assigned_date timestamp [not null]
+  start_date timestamp
+  due_date timestamp
+  completion_date timestamp
+  completion_status varchar [not null]
+  estimated_hours float [note: 'CHECK (estimated_hours >= 0)`']
+  actual_hours float [note: 'CHECK (actual_hours >= 0)`']
+  assessment_score float [note: 'CHECK (assessment_score BETWEEN 0 AND 100)`']
+  certification_awarded boolean [not null]
+  certification_expiry timestamp
+  employee_feedback varchar
+  manager_notes varchar
+}
+
+Table email_accounts {
+  employee_id int [note: 'Untyped supporting table; type inferred for visualization']
+  email_address varchar [note: 'Untyped supporting table; type inferred for visualization']
+}
+
+Table email_records {
+  email_id int [pk, not null]
+  thread_id int [not null]
+  sender_id int [not null]
+  sent_at timestamp [not null]
+  subject varchar
+  body varchar [not null]
+  reply_to_id int
+  has_attachments boolean [not null, default: false]
+  is_internal boolean [not null, default: true]
+}
+
+Table email_recipients {
+  email_id int [not null]
+  recipient_id int [not null]
+  recipient_type varchar [not null, note: 'CHECK (recipient_type IN (\'to\', \'cc\', \'bcc\'))`']
+  indexes {
+    (email_id, recipient_id, recipient_type) [pk]
+  }
+}
+
+Table projects {
+  project_id int [pk, not null]
+  supervisor_id int
+  project_name varchar [not null]
+  type varchar
+  description varchar
+  start_date timestamp [not null]
+  target_end_date timestamp
+  actual_end_date timestamp
+  status varchar [not null, note: 'CHECK (status IN (\'Planned\', \'Active\', \'Suspended\', \'Complete\', \'Cancelled\'))`']
+}
+
+Table project_tasks {
+  task_id int [pk, not null]
+  project_id int [not null]
+  employee_id int
+  title varchar [not null]
+  description varchar
+  priority varchar [not null, note: 'CHECK (priority IN (\'Low\', \'Medium\', \'High\', \'Critical\'))`']
+  complexity varchar [note: 'CHECK (complexity IN (\'Low\', \'Medium\', \'High\'))`']
+  created_date date [not null]
+  start_date date
+  due_date date
+  complete_date date
+  task_status varchar [not null, note: 'CHECK (task_status IN (\'Not Started\', \'In Progress\', \'Suspended\', \'Complete\', \'Cancelled\'))`']
+  estimated_hours float [note: 'CHECK (estimated_hours >= 0)`']
+  actual_hours float [not null, default: 0, note: 'CHECK (actual_hours >= 0)`']
+  revision_count int [not null, default: 0, note: 'CHECK (revision_count >= 0)`']
+}
+
+Table employee_goals {
+  goal_id int [pk, not null]
+  employee_id int [not null]
+  goal_description varchar [not null]
+  start_date timestamp
+  end_date timestamp
+  complete_status varchar [note: 'CHECK (complete_status IN (\'Not Started\', \'In Progress\', \'Completed\', \'Cancelled\'))`']
+  complete_desc varchar
+}
+
+Table performance_reviews {
+  review_id int [pk, not null]
+  employee_id int [not null]
+  reviewer_id int [not null]
+  review_period varchar [not null]
+  task_completion_pct float [note: 'CHECK (task_completion_pct BETWEEN 0 AND 100)`']
+  goal_completion_pct float [note: 'CHECK (goal_completion_pct BETWEEN 0 AND 100)`']
+  rating_work_quality float [note: 'CHECK (rating_work_quality BETWEEN 1 AND 5)`']
+  comments_work_quality varchar
+  rating_time_mgmt float [note: 'CHECK (rating_time_mgmt BETWEEN 1 AND 5)`']
+  comments_time_mgmt varchar
+  rating_comm float [note: 'CHECK (rating_comm BETWEEN 1 AND 5)`']
+  comments_comm varchar
+  rating_adapt float [note: 'CHECK (rating_adapt BETWEEN 1 AND 5)`']
+  comments_adapt varchar
+  rating_overall float [note: 'CHECK (rating_overall BETWEEN 1 AND 5)`']
+  comments_overall varchar
+  development_areas varchar
+}
+
+Table manager_notes {
+  note_id int [pk, not null]
+  employee_id int [not null]
+  supervisor_id int [not null]
+  recorded_date timestamp [not null]
+  observed_date timestamp
+  observation_type varchar [note: 'CHECK (observation_type IN (\'Achievement\', \'Development\', \'Concern\', \'General\'))`']
+  related_project_id int
+  observation_text varchar [not null]
+  follow_up_date timestamp
+  follow_up_status varchar [note: 'CHECK (follow_up_status IN (\'Pending\', \'Completed\'))`']
+}
+
+Table feedback_survey_data {
+  survey_id int [pk, not null]
+  subject_employee_id int [not null]
+  reviewer_id int
+  reviewer_relationship varchar [not null, note: 'CHECK (reviewer_relationship IN (\'Peer\', \'Stakeholder\', \'Other\'))`']
+  survey_date timestamp [not null]
+  project_id int
+  competency varchar [not null]
+  rating float [note: 'CHECK (rating BETWEEN 1 AND 5)`']
+  feedback_text varchar
+  feedback_period varchar
+  visibility_level varchar [not null, note: 'CHECK (visibility_level IN (\'Manager\', \'HR\', \'Employee\'))`']
+}
+
+Table recognition_logs {
+  recognition_id int [note: 'PROVISIONAL ID ONLY: table is unspecified in DATAGEN.md']
+}
+
+Table q12_surveys {
+  survey_id int [pk, not null]
+  start_date date [not null]
+  end_date date [not null]
+  reporting_period varchar [not null]
+  eligible_employees int [not null, note: 'CHECK (eligible_employees >= 0)`']
+  respondent_count int [not null, note: 'CHECK (respondent_count >= 0)`']
+}
+
+Table q12_results {
+  survey_id int [not null]
+  group_id int [not null]
+  question_id varchar [not null]
+  response_count int [note: 'CHECK (response_count >= 0)`']
+  mean_score float [note: 'CHECK (mean_score BETWEEN 1 AND 5)`']
+  top_box_pct float [note: 'CHECK (top_box_pct BETWEEN 0 AND 100)`']
+  score_1_count int [note: 'CHECK (score_1_count >= 0)`']
+  score_2_count int [note: 'CHECK (score_2_count >= 0)`']
+  score_3_count int [note: 'CHECK (score_3_count >= 0)`']
+  score_4_count int [note: 'CHECK (score_4_count >= 0)`']
+  score_5_count int [note: 'CHECK (score_5_count >= 0)`']
+  benchmark_pct float [note: 'CHECK (benchmark_pct BETWEEN 0 AND 100)`']
+  is_suppressed boolean [not null, default: false]
+  indexes {
+    (survey_id, group_id, question_id) [pk]
+  }
+}
+
+Table q12_groups {
+  group_id int [pk, not null]
+  group_name varchar [not null]
+  group_type varchar [not null, note: 'CHECK (group_type IN (\'Department\', \'Team\', \'Manager\', \'Location\', \'Company\'))`']
+  department_id int
+  team_id int
+  manager_id int
+}
+
+Table q12_questions {
+  id varchar
+  text varchar
+  element varchar
+  engagement_need varchar
+}
+
+Table self_assessments {
+  assessment_id int [pk, not null]
+  employee_id int [not null]
+  review_period varchar [not null]
+  major_accomplishments varchar
+  challenges_encountered varchar
+  goal_reflections varchar
+  skills_developed varchar
+  areas_for_improvement varchar
+  career_interests varchar
+  requested_support varchar
+  submission_date timestamp [not null]
+}
+
+TableGroup Organizational {
+  departments
+  teams
+  locations
+  positions
+  employees
+  employee_history
+  employee_training
+  email_accounts
+  email_records
+  email_recipients
+}
+
+TableGroup Operational {
+  projects
+  project_tasks
+}
+
+TableGroup Performance {
+  employee_goals
+  performance_reviews
+  manager_notes
+  feedback_survey_data
+  recognition_logs
+}
+
+TableGroup Engagement {
+  q12_surveys
+  q12_results
+  q12_groups
+  q12_questions
+  self_assessments
+}
+
+// Explicit, compatible foreign-key references (see audit for inference and omissions).
+Ref: employees.position_id > positions.position_id
+Ref: employee_history.employee_id > employees.employee_id
+Ref: employee_history.position_id > positions.position_id
+Ref: employee_history.department_id > departments.department_id
+Ref: employee_training.employee_id > employees.employee_id
+Ref: teams.department_id > departments.department_id
+Ref: teams.team_lead > employees.employee_id
+Ref: departments.department_head > employees.employee_id
+Ref: email_accounts.employee_id > employees.employee_id
+Ref: projects.supervisor_id > employees.employee_id
+Ref: project_tasks.project_id > projects.project_id
+Ref: project_tasks.employee_id > employees.employee_id
+Ref: employee_goals.employee_id > employees.employee_id
+Ref: performance_reviews.employee_id > employees.employee_id
+Ref: performance_reviews.reviewer_id > employees.employee_id
+Ref: manager_notes.employee_id > employees.employee_id
+Ref: manager_notes.supervisor_id > employees.employee_id
+Ref: manager_notes.related_project_id > projects.project_id
+Ref: feedback_survey_data.subject_employee_id > employees.employee_id
+Ref: feedback_survey_data.reviewer_id > employees.employee_id
+Ref: feedback_survey_data.project_id > projects.project_id
+Ref: email_records.sender_id > employees.employee_id
+Ref: email_records.reply_to_id > email_records.email_id
+Ref: email_recipients.email_id > email_records.email_id
+Ref: email_recipients.recipient_id > employees.employee_id
+Ref: q12_results.survey_id > q12_surveys.survey_id
+Ref: q12_results.group_id > q12_groups.group_id
+Ref: q12_results.question_id > q12_questions.id
+Ref: q12_groups.department_id > departments.department_id
+Ref: q12_groups.team_id > teams.team_id
+Ref: q12_groups.manager_id > employees.employee_id
+Ref: self_assessments.employee_id > employees.employee_id
+Ref: employees.supervisor_id > employees.employee_id

@@ -1,0 +1,18 @@
+{
+  "personas": [
+    {"employee_id": 60, "role": "manager", "employees": [62, 61, 65], "team_waves": [[12, 2]]},
+    {"employee_id": 1, "role": "hr_admin", "employees": [62], "team_waves": []}
+  ],
+  "pages": {
+    "employee_overview": ["/manager/reports/{employee_id}/dashboard", "/manager/reports/{employee_id}/overview"],
+    "team_overview": ["/manager/engagement", "/manager/reports/{employee_id}/engagement"],
+    "records": ["/manager/reports/{employee_id}/record"],
+    "contextual_insights": [
+      "/manager/reports/{employee_id}/insights/team-q12",
+      "/manager/reports/{employee_id}/insights/agenda",
+      "/manager/reports/{employee_id}/insights/conversation-starters",
+      "/manager/engagement/{group_id}/{survey_id}/insights"
+    ],
+    "governance": []
+  }
+}
