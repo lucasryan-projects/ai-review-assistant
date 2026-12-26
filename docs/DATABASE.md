@@ -1,6 +1,6 @@
 # PostgreSQL data model
 
-Gallup Again reads an existing database of synthetic Veridian Financial Group records. The [SQL schema](../database/schema.sql), [DBML model](schema.dbml) and [relationship diagram](erd-diagram.png) describe the tables, keys, constraints and indexes. The application uses read-only transactions and validates connectivity independently of schema or data coverage. See the [root configuration guide](../README.md#private-backend-configuration) for the connection format. Obtain the authorized endpoint or tunnel from the dataset operator.
+Gallup Again reads an existing database of synthetic Veridian Financial Group records. The [SQL schema](../database/schema.sql), [DBML model](schema.dbml) and [relationship diagram](visualizations/erd-diagram.png) describe the tables, keys, constraints and indexes. The application uses read-only transactions and validates connectivity independently of schema or data coverage. See the [root configuration guide](../README.md#private-backend-configuration) for the connection format. Obtain the authorized endpoint or tunnel from the dataset operator.
 
 ## Operator scripts
 
