@@ -42,3 +42,4 @@ Thumbs.db
 /backend/.insights/
 /backend/app/ai/eval/runs/
 AGENTS.md
+/website/
